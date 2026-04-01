@@ -355,3 +355,43 @@ export interface ReportResponse {
   composition: ReportCompositionItem[]
   category_trend: CategoryTrendItem[]
 }
+
+export interface CryptoWallet {
+  id: string
+  user_id: string
+  name: string
+  type: 'crypto'
+  public_key: string
+  network: string
+  currency: string // "BTC"
+  is_closed: boolean
+  closed_at: string | null
+}
+
+export interface CryptoWalletBalance {
+  wallet_id: string
+  wallet_name?: string
+  address: string
+  network: string
+  balance_crypto: number
+  crypto_symbol: string
+  price_usd: number
+  price_brl: number
+  balance_usd: number
+  balance_brl: number
+  last_updated: string
+}
+
+export interface CryptoPortfolio {
+  total_balance_btc: number
+  total_usd: number
+  total_brl: number
+  wallets: CryptoWalletBalance[]
+  last_updated: string
+}
+
+export interface CryptoPricePoint {
+  timestamp: string
+  price_usd: number
+  price_brl: number | null
+}
