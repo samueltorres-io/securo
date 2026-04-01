@@ -29,5 +29,8 @@ class Account(Base):
     is_closed: Mapped[bool] = mapped_column(Boolean, default=False)
     closed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
+    public_key: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    network: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)  # "bitcoin", "ethereum", ...
+
     connection: Mapped[Optional["BankConnection"]] = relationship(back_populates="accounts")
     transactions: Mapped[list["Transaction"]] = relationship(back_populates="account", cascade="all, delete-orphan")
