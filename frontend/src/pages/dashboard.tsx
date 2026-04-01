@@ -731,6 +731,9 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* Crypto Portfolio */}
+      <CryptoPortfolioCard />
+
       {/* Period Transactions */}
       <div>
         <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
