@@ -70,6 +70,7 @@ async def get_accounts(session: AsyncSession, user_id: uuid.UUID, include_closed
     )
     if not include_closed:
         query = query.where(Account.is_closed == False)
+        query = query.where(Account.type != "crypto")
     query = query.order_by(Account.name)
     result = await session.execute(query)
 
