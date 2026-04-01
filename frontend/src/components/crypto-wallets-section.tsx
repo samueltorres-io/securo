@@ -45,7 +45,7 @@ export function CryptoWalletsSection() {
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
-  // ── Queries ──────────────────────────────────────────────────
+  // Queries
   const { data: wallets, isLoading: walletsLoading } = useQuery({
     queryKey: ['crypto', 'wallets'],
     queryFn: crypto.listWallets,
@@ -58,7 +58,7 @@ export function CryptoWalletsSection() {
     refetchInterval: 5 * 60 * 1000, // refresh every 5 min
   })
 
-  // ── Mutations ────────────────────────────────────────────────
+  // Mutations
   const createMutation = useMutation({
     mutationFn: (data: { name: string; public_key: string; network?: string }) =>
       crypto.createWallet(data),
@@ -98,7 +98,7 @@ export function CryptoWalletsSection() {
     onSuccess: () => toast.success(t('crypto.refreshed')),
   })
 
-  // ── Helpers ──────────────────────────────────────────────────
+  // Helpers
   const getWalletBalance = (walletId: string): CryptoWalletBalance | undefined => {
     return portfolio?.wallets.find((w) => w.wallet_id === walletId)
   }
@@ -278,7 +278,7 @@ export function CryptoWalletsSection() {
 }
 
 
-// ── Create/Edit Dialog ──────────────────────────────────────────
+// Create/Edit Dialog
 function CryptoWalletDialog({
   open,
   onClose,
