@@ -41,6 +41,28 @@
     "passwordMismatch": "Passwords do not match",
     "registrationError": "Error creating account. Please try again."
   },
+  "crypto": {
+    "title": "Crypto Wallets",
+    "portfolioTitle": "Crypto Portfolio",
+    "addWallet": "Add Wallet",
+    "editWallet": "Edit Wallet",
+    "deleteWallet": "Delete Wallet",
+    "walletName": "Wallet Name",
+    "walletNamePlaceholder": "E.g. My BTC Wallet",
+    "publicKey": "Public Key",
+    "publicKeyPlaceholder": "Paste the wallet public address",
+    "publicKeyHint": "Bitcoin wallet public address. Never enter your private key.",
+    "network": "Network",
+    "networkHint": "Currently only Bitcoin is supported. More networks coming soon.",
+    "noWallets": "No crypto wallets added yet.",
+    "walletCreated": "Wallet created successfully!",
+    "walletUpdated": "Wallet updated successfully!",
+    "walletDeleted": "Wallet deleted successfully!",
+    "confirmDelete": "Are you sure you want to delete this wallet? This action cannot be undone.",
+    "refresh": "Refresh balances",
+    "refreshed": "Balances refreshed!",
+    "balanceError": "Error fetching blockchain balance."
+  },
   "dashboard": {
     "title": "Dashboard",
     "greetingMorning": "Good morning",
