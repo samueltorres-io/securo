@@ -17,7 +17,7 @@ import {
 import { DatePickerInput } from '@/components/ui/date-picker-input'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import type { Account, BankConnection } from '@/types'
+import type { Account, BankConnection, CryptoWallet, CryptoWalletBalance } from '@/types'
 import {
   Building2,
   PiggyBank,
@@ -31,6 +31,7 @@ import {
   Plus,
   Settings,
   Archive,
+  Bitcoin
 } from 'lucide-react'
 import { PageHeader } from '@/components/page-header'
 import { BankConnectDialog } from '@/components/bank-connect-dialog'
@@ -38,6 +39,7 @@ import { ConnectorSelectDialog } from '@/components/connector-select-dialog'
 import { ConnectionSettingsDialog } from '@/components/connection-settings-dialog'
 import { usePrivacyMode } from '@/hooks/use-privacy-mode'
 import { useAuth } from '@/contexts/auth-context'
+import { crypto } from '@/lib/api'
 
 function formatCurrency(value: number, currency = 'USD', locale = 'en-US') {
   return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(value)
