@@ -24,6 +24,7 @@ from app.api.attachments import router as attachments_router
 from app.api.payees import router as payees_router
 from app.api.settings import router as settings_router
 from app.api.transactions import router as transactions_router
+from app.api.crypto import router as cryptos_router
 from app.core.auth import auth_backend, fastapi_users
 from app.core.config import get_settings
 from app.schemas.user import UserCreate, UserRead, UserUpdate
@@ -103,7 +104,7 @@ app.include_router(export_router)
 app.include_router(attachments_router)
 app.include_router(payees_router)
 app.include_router(settings_router)
-
+app.include_router(cryptos_router)
 
 @app.get("/api/health")
 async def health_check():
