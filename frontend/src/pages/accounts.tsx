@@ -400,6 +400,9 @@ export default function AccountsPage() {
             </div>
           )}
 
+          {/* Crypto Wallets */}
+          <CryptoWalletsSection />
+
           {/* Closed Accounts */}
           {closedAccounts.length > 0 && (
             <div className="bg-card rounded-xl border border-border shadow-sm opacity-60">
