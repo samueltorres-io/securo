@@ -109,6 +109,7 @@ async def get_summary(
         .where(
             Transaction.user_id == user_id,
             Account.is_closed == False,
+            Account.type != "crypto",
             Transaction.date >= month_start,
             Transaction.date < month_end,
             Transaction.source != "opening_balance",
@@ -135,7 +136,7 @@ async def get_summary(
     accounts_count = await session.scalar(
         select(func.count())
         .select_from(Account)
-        .where(Account.user_id == user_id)
+        .where(Account.user_id == user_id, Account.type != "crypto")
     ) or 0
 
     # Pending categorization — exclude opening_balance and transfer pairs
@@ -190,6 +191,7 @@ async def get_summary(
         .where(
             Transaction.user_id == user_id,
             Account.is_closed == False,
+            Account.type != "crypto",
             Transaction.date >= month_start,
             Transaction.date < month_end,
             Transaction.source != "opening_balance",
@@ -260,6 +262,7 @@ async def get_spending_by_category(
         .where(
             Transaction.user_id == user_id,
             Account.is_closed == False,
+            Account.type != "crypto",
             Transaction.type == "debit",
             Transaction.date >= month_start,
             Transaction.date < month_end,
@@ -350,6 +353,7 @@ async def get_monthly_trend(
         .where(
             Transaction.user_id == user_id,
             Account.is_closed == False,
+            Account.type != "crypto",
             Transaction.source != "opening_balance",
             Transaction.transfer_pair_id.is_(None),
         )
@@ -481,6 +485,7 @@ async def _get_open_accounts(
         .where(
             or_(Account.user_id == user_id, BankConnection.user_id == user_id),
             Account.is_closed == False,
+            Account.type != "crypto",
         )
     )
     return [row[0] for row in result.all()]
@@ -580,6 +585,7 @@ async def _daily_deltas(
         .where(
             Transaction.user_id == user_id,
             Account.is_closed == False,
+            Account.type != "crypto",
             Transaction.date >= start,
             Transaction.date < end,
         )
