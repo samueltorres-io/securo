@@ -17,7 +17,7 @@ import {
 import { DatePickerInput } from '@/components/ui/date-picker-input'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import type { Account, BankConnection, CryptoWallet, CryptoWalletBalance, CryptoPortfolio, CryptoPricePoint } from '@/types'
+import type { Account, BankConnection } from '@/types'
 import {
   Building2,
   PiggyBank,
