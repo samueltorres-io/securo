@@ -25,6 +25,10 @@ import type {
   BalanceHistory,
   PaginatedResponse,
   ReportResponse,
+  CryptoWallet,
+  CryptoWalletBalance,
+  CryptoPortfolio,
+  CryptoPricePoint
 } from '@/types'
 
 const api = axios.create({
@@ -567,6 +571,38 @@ export const backup = {
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
+  },
+}
+
+export const crypto = {
+  listWallets: async (): Promise<CryptoWallet[]> => {
+    const { data } = await api.get('/crypto/wallets')
+    return data
+  },
+  createWallet: async (wallet: { name: string; public_key: string; network?: string }): Promise<CryptoWallet> => {
+    const { data } = await api.post('/crypto/wallets', wallet)
+    return data
+  },
+  updateWallet: async (id: string, wallet: { name?: string }): Promise<CryptoWallet> => {
+    const { data } = await api.patch(`/crypto/wallets/${id}`, wallet)
+    return data
+  },
+  deleteWallet: async (id: string): Promise<void> => {
+    await api.delete(`/crypto/wallets/${id}`)
+  },
+  getBalance: async (id: string): Promise<CryptoWalletBalance> => {
+    const { data } = await api.get(`/crypto/wallets/${id}/balance`)
+    return data
+  },
+  getPortfolio: async (): Promise<CryptoPortfolio> => {
+    const { data } = await api.get('/crypto/portfolio')
+    return data
+  },
+  priceHistory: async (network = 'bitcoin', days = 30, vsCurrency = 'usd'): Promise<CryptoPricePoint[]> => {
+    const { data } = await api.get('/crypto/price-history', {
+      params: { network, days, vs_currency: vsCurrency },
+    })
+    return data
   },
 }
 
