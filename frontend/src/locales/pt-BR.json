@@ -41,6 +41,28 @@
     "passwordMismatch": "As senhas não conferem",
     "registrationError": "Erro ao criar conta. Tente novamente."
   },
+  "crypto": {
+    "title": "Carteiras Crypto",
+    "portfolioTitle": "Portfolio Crypto",
+    "addWallet": "Adicionar Carteira",
+    "editWallet": "Editar Carteira",
+    "deleteWallet": "Excluir Carteira",
+    "walletName": "Nome da Carteira",
+    "walletNamePlaceholder": "Ex: Minha Carteira BTC",
+    "publicKey": "Chave Pública",
+    "publicKeyPlaceholder": "Cole o endereço público da carteira",
+    "publicKeyHint": "Endereço público da carteira Bitcoin. Nunca insira sua chave privada.",
+    "network": "Rede",
+    "networkHint": "No momento, apenas Bitcoin é suportado. Mais redes em breve.",
+    "noWallets": "Nenhuma carteira crypto adicionada ainda.",
+    "walletCreated": "Carteira criada com sucesso!",
+    "walletUpdated": "Carteira atualizada com sucesso!",
+    "walletDeleted": "Carteira excluída com sucesso!",
+    "confirmDelete": "Tem certeza que deseja excluir esta carteira? Esta ação não pode ser desfeita.",
+    "refresh": "Atualizar saldos",
+    "refreshed": "Saldos atualizados!",
+    "balanceError": "Erro ao buscar saldo da blockchain."
+  },
   "dashboard": {
     "title": "Painel",
     "greetingMorning": "Bom dia",
